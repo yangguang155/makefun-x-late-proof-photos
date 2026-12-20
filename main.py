@@ -22,6 +22,8 @@ def main() -> None:
     assert "\n" not in ENTRY and "\r" not in ENTRY, "entry must be a single line"
     assert 1 <= len(ENTRY) <= 160, f"entry must be 1-160 characters, got {len(ENTRY)}"
 
+    # The sandbox mounts /output; MAKEFUN_OUTPUT_DIR lets a local run
+    # (or a read-only /output, handled below) write somewhere else.
     output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     try:
         os.makedirs(output_dir, exist_ok=True)
